@@ -1,4 +1,4 @@
-name: Triest Tool TFT
+name: Build Triest Tool TFT APK
 
 on:
   workflow_dispatch:
@@ -16,10 +16,9 @@ jobs:
           distribution: temurin
           java-version: "21"
       - run: chmod +x gradlew
-      - run: ./gradlew assembleDebug
+      - run: ./gradlew :app:assembleDebug
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: app-debug-apk
           path: "**/*.apk"
-          
